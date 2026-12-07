@@ -1,5 +1,5 @@
-
 import { useState } from 'react'
+import { TaskStatus, TaskFilter } from './TaskControls'
 import './App.css'
 
 function App() {
@@ -7,6 +7,7 @@ function App() {
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
   const [editingId, setEditingId] = useState(null)
+  const [filter, setFilter] = useState('All')
 
   function handleSubmit(event) {
     event.preventDefault()
@@ -57,6 +58,18 @@ function App() {
     }
   }
 
+  function changeStatus(id, status) {
+    setTasks((previous) =>
+        previous.map((task) =>
+            task.id === id ? { ...task, status } : task
+        )
+    )
+  }
+
+  const filteredTasks = tasks.filter(
+      (task) => filter === 'All' || task.status === filter
+  )
+
   return (
       <main className="app">
         <header className="app-header">
@@ -69,6 +82,7 @@ function App() {
 
           <form className="task-form" onSubmit={handleSubmit}>
             <label htmlFor="title">Task title</label>
+
             <input
                 id="title"
                 value={title}
@@ -78,6 +92,7 @@ function App() {
             />
 
             <label htmlFor="description">Description</label>
+
             <textarea
                 id="description"
                 value={description}
@@ -100,18 +115,29 @@ function App() {
         </section>
 
         <section className="tasks-section">
-          <h2>My tasks ({tasks.length})</h2>
+          <h2>My tasks ({filteredTasks.length})</h2>
 
-          {tasks.length === 0 && (
-              <p className="empty-message">No tasks yet.</p>
+          <TaskFilter
+              filter={filter}
+              onChange={setFilter}
+          />
+
+          {filteredTasks.length === 0 && (
+              <p className="empty-message">
+                No tasks found.
+              </p>
           )}
 
           <div className="task-list">
-            {tasks.map((task) => (
+            {filteredTasks.map((task) => (
                 <article className="task-card" key={task.id}>
                   <h3>{task.title}</h3>
                   <p>{task.description}</p>
-                  <span className="task-status">{task.status}</span>
+
+                  <TaskStatus
+                      status={task.status}
+                      onChange={(status) => changeStatus(task.id, status)}
+                  />
 
                   <div className="task-actions">
                     <button
