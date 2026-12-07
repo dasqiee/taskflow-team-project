@@ -1,95 +1,95 @@
 
-# TaskFlow — Product Requirements Document (PRD)
+# TaskFlow — Product Requirements Document (MVP)
 
 ## 1. Project Overview
 
-TaskFlow is a web application designed to help individuals and teams organize, track, and manage tasks efficiently.
-
-The application aims to provide a simple and intuitive interface for creating tasks, monitoring progress, and improving team collaboration.
+TaskFlow is a web application designed to help users organize,
+manage and track their daily tasks through a simple and responsive interface.
 
 ## 2. Target Audience
 
 - Students managing academic assignments.
 - Individuals organizing personal activities.
-- Small teams collaborating on projects.
-- Project managers tracking task completion.
+- Small teams planning their work.
 
-## 3. Project Goals
+## 3. Product Goals
 
-- Simplify task creation and organization.
+- Simplify task management.
 - Improve visibility of task progress.
-- Support collaboration between team members.
-- Provide a responsive and user-friendly interface.
+- Provide an intuitive and responsive interface.
 
-## 4. User Roles
+## 4. MVP Scope
 
-### Regular User
-- Create, edit, and delete personal tasks.
-- View assigned tasks.
-- Update task statuses.
+The MVP includes:
 
-### Team Member
-- View shared team tasks.
-- Update assigned tasks.
-- Track team progress.
-
-### Team Administrator
-- Manage team tasks.
-- Assign tasks to members.
-- Monitor project progress.
+- Task creation.
+- Task editing.
+- Task deletion.
+- Task status management.
+- Task filtering by status.
+- Responsive user interface.
 
 ## 5. Functional Requirements
 
-- FR-01: Users can create tasks.
+- FR-01: Users can create tasks with a title and description.
 - FR-02: Users can edit existing tasks.
 - FR-03: Users can delete tasks.
-- FR-04: Users can change task statuses.
-- FR-05: Users can assign priorities to tasks.
-- FR-06: Users can filter tasks by status.
-- FR-07: Users can view task details.
-- FR-08: Users can organize tasks within a team.
+- FR-04: Users can change task statuses: To Do, In Progress and Done.
+- FR-05: Users can filter tasks by status.
+- FR-06: Users can view task information.
 
 ## 6. Non-Functional Requirements
 
 - NFR-01: The interface must be responsive.
 - NFR-02: The application must be easy to navigate.
-- NFR-03: The code must pass ESLint checks.
+- NFR-03: JavaScript code must pass ESLint checks.
 - NFR-04: CSS must pass Stylelint checks.
 - NFR-05: The application must build successfully with Vite.
-- NFR-06: The project must support collaborative development using Git.
 
-## 7. Technology Stack
+## 7. Out of Scope
 
-- React — user interface development.
-- Vite — development server and build tool.
-- JavaScript — application logic.
-- CSS — application styling.
-- ESLint — JavaScript code quality.
-- Stylelint — CSS code quality.
-- Git and GitHub — version control and collaboration.
+The following features are excluded from the MVP:
 
-## 8. Minimum Viable Product (MVP)
+- Authentication and registration.
+- User roles and permissions.
+- Team task assignment.
+- Task priorities.
+- Notifications.
+- Backend and database integration.
+- Cloud synchronization.
 
-The first version of TaskFlow will include:
+## 8. Technology Stack
 
-1. Task creation.
-2. Task editing.
-3. Task deletion.
-4. Task status management.
-5. Task filtering.
-6. Responsive interface.
+- React
+- JavaScript
+- Vite
+- CSS
+- ESLint
+- Stylelint
+- Git and GitHub
 
-Advanced features such as authentication, notifications, and cloud synchronization may be implemented in future versions.
+## 9. Team Responsibilities
 
-## 9. Expected Results
+### Daria Vasylieva — Team Lead
 
-The project should deliver a functional React application that demonstrates task management capabilities, code quality checks, and collaborative development using GitHub.
+- MVP planning and PRD preparation.
+- Task creation, editing and deletion.
+- Project coordination.
+- Testing and presentation.
+
+### Kira Dudnik — Developer
+
+- Task status management and filtering.
+- Responsive user interface.
+- Testing and presentation.
 
 ## 10. Acceptance Criteria
 
-- Product requirements are documented.
-- User roles and permissions are defined.
-- Functional and non-functional requirements are described.
-- MVP features are identified.
-- Technology stack is documented.
-- PRD is committed to the repository.
+- Users can create tasks with a non-empty title.
+- Existing tasks can be edited and deleted.
+- Task statuses can be changed correctly.
+- Filtering displays tasks with the selected status.
+- The interface works on desktop and mobile screens.
+- All core MVP features are tested.
+- The source code is available in the GitHub repository.
+- The MVP is ready for a live demonstration.
