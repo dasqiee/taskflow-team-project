@@ -1,121 +1,139 @@
+
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [tasks, setTasks] = useState([])
+  const [title, setTitle] = useState('')
+  const [description, setDescription] = useState('')
+  const [editingId, setEditingId] = useState(null)
+
+  function handleSubmit(event) {
+    event.preventDefault()
+
+    if (!title.trim()) return
+
+    if (editingId !== null) {
+      setTasks((previous) =>
+          previous.map((task) =>
+              task.id === editingId
+                  ? { ...task, title: title.trim(), description: description.trim() }
+                  : task
+          )
+      )
+    } else {
+      const newTask = {
+        id: crypto.randomUUID(),
+        title: title.trim(),
+        description: description.trim(),
+        status: 'To Do',
+      }
+
+      setTasks((previous) => [...previous, newTask])
+    }
+
+    resetForm()
+  }
+
+  function resetForm() {
+    setTitle('')
+    setDescription('')
+    setEditingId(null)
+  }
+
+  function editTask(task) {
+    setTitle(task.title)
+    setDescription(task.description)
+    setEditingId(task.id)
+  }
+
+  function deleteTask(id) {
+    setTasks((previous) =>
+        previous.filter((task) => task.id !== id)
+    )
+
+    if (editingId === id) {
+      resetForm()
+    }
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      <main className="app">
+        <header className="app-header">
+          <h1>TaskFlow</h1>
+          <p>Organize your tasks and track your progress.</p>
+        </header>
 
-      <div className="ticks"></div>
+        <section className="task-form-section">
+          <h2>{editingId !== null ? 'Edit task' : 'Create task'}</h2>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+          <form className="task-form" onSubmit={handleSubmit}>
+            <label htmlFor="title">Task title</label>
+            <input
+                id="title"
+                value={title}
+                onChange={(event) => setTitle(event.target.value)}
+                placeholder="Enter task title"
+                required
+            />
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+            <label htmlFor="description">Description</label>
+            <textarea
+                id="description"
+                value={description}
+                onChange={(event) => setDescription(event.target.value)}
+                placeholder="Enter task description"
+            />
+
+            <div className="form-actions">
+              <button type="submit" className="primary-button">
+                {editingId !== null ? 'Save changes' : 'Add task'}
+              </button>
+
+              {editingId !== null && (
+                  <button type="button" onClick={resetForm}>
+                    Cancel
+                  </button>
+              )}
+            </div>
+          </form>
+        </section>
+
+        <section className="tasks-section">
+          <h2>My tasks ({tasks.length})</h2>
+
+          {tasks.length === 0 && (
+              <p className="empty-message">No tasks yet.</p>
+          )}
+
+          <div className="task-list">
+            {tasks.map((task) => (
+                <article className="task-card" key={task.id}>
+                  <h3>{task.title}</h3>
+                  <p>{task.description}</p>
+                  <span className="task-status">{task.status}</span>
+
+                  <div className="task-actions">
+                    <button
+                        type="button"
+                        onClick={() => editTask(task)}
+                    >
+                      Edit
+                    </button>
+
+                    <button
+                        type="button"
+                        className="delete-button"
+                        onClick={() => deleteTask(task.id)}
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </article>
+            ))}
+          </div>
+        </section>
+      </main>
   )
 }
 
